@@ -1,0 +1,114 @@
+---
+import '../styles/global.css';
+import { site, nav, footerLinks } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = site.description } = Astro.props;
+const titulo = title ? `${title} — ${site.name}` : `${site.name} · ${site.tagline}`;
+const ruta = Astro.url.pathname;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  url: site.url,
+  description: site.description,
+  inLanguage: site.locale,
+  publisher: {
+    '@type': 'Organization',
+    name: site.legalName,
+    url: site.url,
+  },
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0A1A2F" />
+    <link rel="icon" type="image/png" href="/emblemas/emblema-antorcha-paginas.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${site.url}/emblemas/emblema-antorcha-paginas.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="Piróforo, ir al inicio">
+          <span class="brand-mark"><img src="/emblemas/emblema-antorcha-paginas.png" alt="" width="42" height="42" /></span>
+          <span class="brand-text">
+            <strong>PIRÓFORO</strong>
+            <small>{site.tagline}</small>
+          </span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+          Menú
+        </button>
+
+        <nav class="main-nav" id="menu-principal" aria-label="Navegación principal">
+          {nav.map((item) => (
+            <a href={item.href} aria-current={ruta === item.href ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="/emblemas/emblema-antorcha-paginas.png" alt="" width="56" height="56" />
+            <h2>PIRÓFORO™</h2>
+            <p>{site.tagline}. Libros y audios para llevar el fuego.</p>
+          </div>
+          {footerLinks.map((col) => (
+            <div>
+              <h3>{col.title}</h3>
+              <ul>
+                {col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div class="footer-bottom">
+          <p>© {new Date().getFullYear()} Piróforo. Contenido y licencias: ver <a href="/legal/">información legal</a>.</p>
+          <p class="aviso-afiliados">
+            Algunos enlaces llevan a tiendas de terceros. Podemos recibir una comisión sin coste para ti.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const boton = document.querySelector('.menu-toggle');
+      const menu = document.querySelector('.main-nav');
+      boton?.addEventListener('click', () => {
+        const abierto = menu?.classList.toggle('abierto') ?? false;
+        boton.setAttribute('aria-expanded', String(abierto));
+      });
+      menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+        menu.classList.remove('abierto');
+        boton?.setAttribute('aria-expanded', 'false');
+      }));
+    </script>
+  </body>
+</html>

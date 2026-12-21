@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+
+const rutas = [
+  {
+    titulo: 'El monstruo y el espejo',
+    texto: 'Terror e identidad en el siglo XIX.',
+    obras: [
+      { titulo: 'Frankenstein', slug: 'frankenstein' },
+      { titulo: 'Drácula', slug: 'dracula' },
+      { titulo: 'El retrato de Dorian Gray', slug: 'el-retrato-de-dorian-gray' },
+      { titulo: 'Cuentos de Edgar Allan Poe', slug: 'cuentos-de-edgar-allan-poe' },
+      { titulo: 'El extraño caso del doctor Jekyll y el señor Hyde', slug: null },
+    ],
+  },
+  {
+    titulo: 'Pensar antes del ruido',
+    texto: 'Filosofía práctica y reflexión personal.',
+    obras: [
+      { titulo: 'Meditaciones', slug: 'meditaciones' },
+      { titulo: 'Cartas a Lucilio', slug: 'cartas-a-lucilio' },
+      { titulo: 'Ensayos de Montaigne', slug: 'ensayos-de-montaigne' },
+      { titulo: 'Manual de Epicteto', slug: null },
+    ],
+  },
+  {
+    titulo: 'La ciudad que devora',
+    texto: 'Novela social y ciudades que cambian a sus habitantes.',
+    obras: [
+      { titulo: 'Los miserables', slug: 'los-miserables' },
+      { titulo: 'Crimen y castigo', slug: 'crimen-y-castigo' },
+      { titulo: 'Orgullo y prejuicio', slug: 'orgullo-y-prejuicio' },
+      { titulo: 'Novelas de Dickens y Zola', slug: null },
+    ],
+  },
+  {
+    titulo: 'Primeros viajes imposibles',
+    texto: 'Los orígenes de la ciencia ficción.',
+    obras: [
+      { titulo: 'Frankenstein', slug: 'frankenstein' },
+      { titulo: 'Veinte mil leguas de viaje submarino', slug: 'veinte-mil-leguas' },
+      { titulo: 'La máquina del tiempo', slug: 'la-maquina-del-tiempo' },
+    ],
+  },
+  {
+    titulo: 'Voces que fueron silenciadas',
+    texto: 'La selección concreta está pendiente de revisión editorial y jurídica.',
+    obras: [],
+  },
+  {
+    titulo: 'Fuego nuevo',
+    texto: 'Ediciones propias de Piróforo. Todavía sin enlace de pago activo.',
+    obras: [
+      { titulo: 'La Odisea', slug: 'la-odisea' },
+      { titulo: 'Eneas', slug: 'eneas' },
+      { titulo: 'OMEGA DD', slug: 'omega-dd' },
+      { titulo: 'El cáliz de los reyes', slug: 'el-caliz-de-los-reyes' },
+    ],
+  },
+];
+---
+
+<Base title="Rutas de lectura" description="Rutas de lectura de Piróforo: terror, filosofía, novela social, ciencia ficción y ediciones propias.">
+
+  <section class="section" style="padding-top:4rem">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Inicio</a> / Rutas de lectura</nav>
+      <span class="eyebrow">Órdenes posibles</span>
+      <h1>Rutas de lectura</h1>
+      <p style="max-width:62ch">
+        Agrupaciones de la biblioteca libre y del catálogo propio. Los títulos marcados como
+        pendientes no están todavía en el depósito de fuentes; se añaden cuando haya texto
+        verificado.
+      </p>
+
+      {rutas.map((r, i) => (
+        <section style="margin-top:3rem">
+          <h2>{String(i + 1).padStart(2, '0')} · {r.titulo}</h2>
+          <p class="nota">{r.texto}</p>
+          {r.obras.length > 0 ? (
+            <ul class="lista-simple">
+              {r.obras.map((o) => (
+                <li>
+                  {o.slug ? <a href={`/obra/${o.slug}/`}>{o.titulo}</a> : <span class="nota">{o.titulo} · pendiente</span>}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="nota">Sin títulos confirmados.</p>
+          )}
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>

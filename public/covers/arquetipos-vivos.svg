@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Portada provisional de ARQUETIPOS VIVOS">
+<defs><radialGradient id="cielo" cx="78%" cy="18%" r="95%"><stop offset="0" stop-color="#17385c"/><stop offset="1" stop-color="#0a1a2f"/></radialGradient></defs>
+<rect width="600" height="800" fill="url(#cielo)"/>
+<g fill="#f4efe6" opacity=".7">
+<circle cx="480" cy="90" r="2"/><circle cx="530" cy="160" r="1.6"/><circle cx="430" cy="210" r="1.4"/><circle cx="560" cy="280" r="2"/><circle cx="400" cy="70" r="1.3"/>
+</g>
+<circle cx="300" cy="560" r="170" fill="none" stroke="#ff6b2c" stroke-width="4" opacity=".85"/>
+<path d="M300 415 C285 450 285 470 300 495 C315 470 315 450 300 415Z" fill="#ff6b2c"/>
+<path d="M245 470 C265 448 335 448 355 470 L340 510 C320 495 280 495 260 510Z" fill="#ff6b2c"/>
+<text x="60" y="150" fill="#b9c96f" font-family="Georgia,serif" font-size="20" letter-spacing="5">PIRÓFORO · CATÁLOGO</text>
+<text x="60" y="270" fill="#f4efe6" font-family="Georgia,serif" font-weight="bold" font-size="64"><tspan x="60" dy="0">ARQUETIPOS</tspan><tspan x="60" dy="71.68">VIVOS</tspan></text>
+<text x="60" y="740" fill="#f4efe6" opacity=".8" font-family="sans-serif" font-size="18">Ensayo visual · Pedro Córcega</text>
+<text x="60" y="775" fill="#ff6b2c" font-family="sans-serif" font-size="15" letter-spacing="2">PORTADA PROVISIONAL</text>
+</svg>

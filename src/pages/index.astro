@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import ObraCard from '../components/ObraCard.astro';
+import { obras } from '../data/catalogo';
+
+const destacadas = obras.filter((o) => o.destacada);
+const libres = obras.filter((o) => o.modalidad === 'gratis').length;
+---
+
+<Base title="Inicio" description="Piróforo: textos de distribución pública, ediciones digitales propias y plataformas de pago y derivados. El que lleva el fuego.">
+
+  <section class="hero">
+    <div class="container hero-layout">
+      <div class="hero-inner">
+        <span class="eyebrow">El que lleva el fuego</span>
+        <h1>El fuego era de pocos.<br /><em>Ya es tuyo.</em></h1>
+        <p class="lead">
+          Textos que cualquiera puede leer, ediciones con trabajo propio y enlaces a las
+          plataformas donde se compra y se produce. Sin registro y sin cobro en este sitio.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/biblioteca-libre/">Empezar gratis</a>
+          <a class="btn btn-ghost btn-outline-ink" href="/tiendas-aliadas/">Ver plataformas</a>
+        </div>
+        <a class="hero-tag-tecnica" href="/libros-tecnicos/">
+          <span aria-hidden="true">Ω</span>
+          Nuevo · Libros técnicos: Sistema Omega de Due Diligence
+        </a>
+        <div class="stats">
+          <div><strong>{libres}</strong><span>textos de distribución pública</span></div>
+          <div><strong>PDF · EPUB · TXT</strong><span>formatos previstos</span></div>
+          <div><strong>0</strong><span>registro para la biblioteca libre</span></div>
+        </div>
+      </div>
+      <img
+        class="hero-emblem"
+        src="/emblemas/emblema-luciernaga-dos-fuegos.png"
+        alt="Emblema de Piróforo: Prometeo sobre una luciérnaga"
+        width="600"
+        height="600"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Tres puertas</span>
+          <h2>Llevar el fuego puede ser de varias maneras</h2>
+        </div>
+        <p>Cada camino tiene sus reglas y sus enlaces. Aquí no se promete lo que todavía no existe.</p>
+      </div>
+      <div class="grid grid-tres">
+        <article class="card">
+          <span class="pilar-num">01</span>
+          <h3>Biblioteca libre</h3>
+          <p>Textos de dominio público y licencia libre, enlazados a su fuente. Sin cuenta y sin DRM.</p>
+          <a class="btn btn-ink btn-small" href="/biblioteca-libre/">Explorar la biblioteca</a>
+        </article>
+        <article class="card">
+          <span class="pilar-num">02</span>
+          <h3>Tienda digital</h3>
+          <p>Ediciones propias con corrección y maquetación. Elige aquí, paga en la plataforma y recibe la descarga tras confirmar.</p>
+          <a class="btn btn-ink btn-small" href="/tienda/">Ver la tienda</a>
+        </article>
+        <article class="card">
+          <span class="pilar-num">03</span>
+          <h3>Plataformas y derivados</h3>
+          <p>Amazon, Etsy, print on demand y objetos con la marca. Enlaces de terceros separados por función.</p>
+          <a class="btn btn-ink btn-small" href="/tiendas-aliadas/">Ver plataformas</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-oscura">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">En el taller</span>
+          <h2>Lo que está tomando forma</h2>
+        </div>
+        <p>Obras reales verificadas en los proyectos de Piróforo. Ninguna tiene enlace de pago activo.</p>
+      </div>
+      <div class="grid">
+        {destacadas.map((obra) => <ObraCard obra={obra} />)}
+      </div>
+      <p style="margin-top:2rem"><a class="btn btn-ghost" href="/tienda/">Ver todo el catálogo</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Cómo funciona</span>
+          <h2>Sin trampas y sin promesas vacías</h2>
+        </div>
+      </div>
+      <div class="pasos">
+        <div class="paso">
+          <h3>Elige</h3>
+          <p>Entra por la biblioteca libre o por la tienda. Cada ficha dice qué es, en qué formato está y qué falta.</p>
+        </div>
+        <div class="paso">
+          <h3>Lee o confirma</h3>
+          <p>Lo gratuito se descarga desde la fuente original. Lo propio se elige aquí y se paga en la plataforma.</p>
+        </div>
+        <div class="paso">
+          <h3>Sigue llevando el fuego</h3>
+          <p>Usa las <a href="/rutas/">rutas de lectura</a> y las plataformas de derivados para seguir leyendo y compartiendo.</p>
+        </div>
+      </div>
+      <div class="aviso">
+        <strong>Aviso honesto.</strong> No hay enlaces de pago ni de descarga propios activos.
+        Los textos libres se sirven desde Gutenberg o Wikisource con su licencia declarada.
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-oscura">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Más allá del archivo</span>
+          <h2>Comunidad, en camino</h2>
+        </div>
+        <p>El espacio para comentarios, intercambio de lecturas y promociones de otros creadores se está diseñando.</p>
+      </div>
+      <p><a class="btn btn-ghost" href="/comunidad/">Ver lo que se viene</a></p>
+    </div>
+  </section>
+
+</Base>

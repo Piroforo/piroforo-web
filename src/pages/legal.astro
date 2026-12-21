@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Información legal" description="Términos, privacidad, compras, afiliados y licencias de Piróforo.">
+
+  <section class="section legal" style="padding-top:4rem">
+    <div class="container" style="max-width:860px">
+      <nav class="breadcrumb"><a href="/">Inicio</a> / Información legal</nav>
+      <span class="eyebrow">Antes de publicar</span>
+      <h1>Información legal</h1>
+
+      <div class="aviso">
+        <strong>Página en preparación.</strong> Los campos entre corchetes deben completarse con
+        datos reales y revisarse según el país de operación y de los clientes. No se han inventado
+        datos legales, fiscales ni de identidad.
+      </div>
+
+      <h2 id="terminos">Términos de uso</h2>
+      <p>
+        Este sitio ofrece información sobre obras propias, enlaces de descarga y enlaces a tiendas
+        de terceros. El uso del sitio implica aceptar estas condiciones.
+      </p>
+      <p class="pendiente">[PENDIENTE: responsable del sitio, domicilio, correo de contacto y ley aplicable.]</p>
+      <ul class="lista-simple">
+        <li>No se prometen disponibilidad, precios ni formatos que no estén confirmados en la ficha correspondiente.</li>
+        <li>Las marcas y emblemas de terceros pertenecen a sus titulares.</li>
+        <li>[PENDIENTE: condiciones de uso aceptables y limitación de responsabilidad.]</li>
+      </ul>
+
+      <h2 id="privacidad">Privacidad</h2>
+      <p>
+        Este sitio es estático: no tiene base de datos propia ni procesa pagos. El formulario de
+        contacto abre la aplicación de correo del visitante y no envía datos a un servidor.
+      </p>
+      <p class="pendiente">[PENDIENTE: cookies o analítica, si se activan; conservación de correos; derechos de acceso y baja; responsable del tratamiento.]</p>
+
+      <h2 id="compras">Compras y reembolsos</h2>
+      <p>
+        El pago de las ediciones digitales ocurre en la plataforma de pago de Piróforo y la
+        descarga se entrega tras la confirmación del pedido. Las ventas de Amazon y Etsy y los
+        derivados de print on demand se rigen por las condiciones de cada plataforma.
+      </p>
+      <p class="pendiente">[PENDIENTE: política propia para archivos defectuosos y plazos de respuesta.]</p>
+
+      <h2 id="afiliados">Enlaces de afiliado</h2>
+      <p>
+        Algunos enlaces de <a href="/tiendas-aliadas/">plataformas y derivados</a> pueden generar
+        una comisión para Piróforo. El visitante no paga un importe adicional por usarlos. Las
+        plataformas sin tienda concreta aparecen marcadas como «Enlace pendiente» y todavía no son
+        de afiliado.
+      </p>
+      <p class="pendiente">[PENDIENTE: identificación de redes de afiliado y avisos exigidos por cada programa.]</p>
+
+      <h2 id="licencias">Licencias</h2>
+      <p>
+        Cada obra debe llevar una ficha con fuente del texto, autor, traductor cuando exista,
+        licencia aplicable y créditos de portada e ilustración. Ante la duda, la obra no se publica.
+      </p>
+      <p class="pendiente">[PENDIENTE: licencia general de los textos propios del sitio y del emblema.]</p>
+
+      <h2 id="retirada">Correcciones y retirada</h2>
+      <p>
+        Si encuentras un error en una ficha o consideras que un enlace vulnera derechos, escríbenos
+        con la referencia del título y la explicación. Revisamos cada caso antes de publicar o retirar.
+      </p>
+      <p><a class="btn btn-ink" href={`mailto:${site.email}?subject=Correcci%C3%B3n%20o%20retirada`}>Enviar aviso</a></p>
+
+      <p class="nota" style="margin-top:2.5rem">Última revisión: [PENDIENTE: fecha].</p>
+    </div>
+  </section>
+</Base>

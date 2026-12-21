@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Contacto" description="Escribe a Piróforo para correcciones, propuestas, retiradas o colaboraciones.">
+
+  <section class="section" style="padding-top:4rem">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Inicio</a> / Contacto</nav>
+      <span class="eyebrow">La puerta está abierta</span>
+      <h1>Contacto</h1>
+      <p style="max-width:60ch">
+        Para corregir una ficha, proponer una obra, solicitar la retirada de un enlace o hablar de
+        una colaboración. Los datos de contacto marcados como pendientes deben sustituirse antes de
+        publicar.
+      </p>
+
+      <div class="grid grid-tres" style="margin-top:2rem">
+        <article class="card">
+          <h3>Correo</h3>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          <p class="nota">Dirección de ejemplo: confirmar antes de publicar.</p>
+        </article>
+        <article class="card">
+          <h3>WhatsApp</h3>
+          <p><a href={site.whatsappLink} rel="noopener noreferrer" target="_blank">{site.whatsapp}</a></p>
+          <p class="nota">Número de ejemplo: confirmar antes de publicar.</p>
+        </article>
+        <article class="card">
+          <h3>Proyectos propios</h3>
+          <p>Si quieres saber más sobre los libros en preparación, mira la <a href="/tienda/">tienda</a>.</p>
+        </article>
+      </div>
+
+      <h2 style="margin-top:3.5rem">Escribir un mensaje</h2>
+      <form class="formulario" id="form-contacto">
+        <label>
+          Nombre
+          <input type="text" name="nombre" required />
+        </label>
+        <label>
+          Correo de respuesta
+          <input type="email" name="correo" required />
+        </label>
+        <label>
+          Asunto
+          <input type="text" name="asunto" required />
+        </label>
+        <label>
+          Mensaje
+          <textarea name="mensaje" required></textarea>
+        </label>
+        <p class="nota">El botón abre tu aplicación de correo con el mensaje ya redactado. No se guarda nada en este sitio.</p>
+        <p><button class="btn btn-primary" type="submit">Preparar correo</button></p>
+      </form>
+    </div>
+  </section>
+
+  <script define:vars={{ correo: site.email }}>
+    const form = document.querySelector('#form-contacto');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const datos = new FormData(form);
+      const asunto = encodeURIComponent(String(datos.get('asunto') || 'Mensaje desde la web'));
+      const cuerpo = encodeURIComponent(
+        `Nombre: ${datos.get('nombre')}\nCorreo: ${datos.get('correo')}\n\n${datos.get('mensaje')}`
+      );
+      window.location.href = `mailto:${correo}?subject=${asunto}&body=${cuerpo}`;
+    });
+  </script>
+</Base>

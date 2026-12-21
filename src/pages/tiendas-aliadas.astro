@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { tiendas, gruposTienda } from '../data/tiendas';
+
+const grupos = gruposTienda.map((g) => ({
+  ...g,
+  tiendas: tiendas.filter((t) => t.grupo === g.clave),
+}));
+---
+
+<Base title="Plataformas y derivados" description="Plataformas de pago para ediciones digitales, tiendas de libros y audios, y print on demand de productos con la marca Piróforo.">
+
+  <section class="section" style="padding-top:4rem">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Inicio</a> / Plataformas y derivados</nav>
+      <span class="eyebrow">Cada cosa en su sitio</span>
+      <h1>Plataformas y derivados</h1>
+      <p style="max-width:62ch">
+        El pago de las ediciones digitales, la compra de libros y audios y los objetos con la marca
+        ocurren en sitios distintos. Aquí están separados para que sepas adónde va cada enlace.
+      </p>
+
+      <div class="aviso">
+        <strong>Enlaces de terceros.</strong> Las URL son las bases públicas de cada plataforma;
+        las tiendas concretas y los enlaces de afiliado están pendientes. Piróforo puede recibir
+        una comisión sin coste para ti cuando se usen enlaces de afiliado.
+      </div>
+
+      {grupos.map((g) => (
+        <section style="margin-top:3.5rem" id={g.clave}>
+          <h2>{g.titulo}</h2>
+          <p class="nota">{g.texto}</p>
+          <ul class="lista-tiendas">
+            {g.tiendas.map((t) => (
+              <li>
+                <strong>{t.nombre}</strong>
+                {t.ejemplo && <span class="badge badge-preparacion">Enlace pendiente</span>}
+                <p>{t.descripcion}</p>
+                <a href={t.url} target="_blank" rel="noopener noreferrer">Visitar {t.nombre}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <p style="margin-top:3rem">
+        Para elegir una edición digital, vuelve a la <a href="/tienda/">tienda</a>.
+      </p>
+    </div>
+  </section>
+</Base>

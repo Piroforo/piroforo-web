@@ -1,0 +1,38 @@
+---
+import type { Obra } from '../data/catalogo';
+
+interface Props { obra: Obra; }
+const { obra } = Astro.props;
+
+const etiqueta = obra.modalidad === 'gratis'
+  ? 'Distribución pública'
+  : obra.modalidad === 'venta'
+    ? 'De pago'
+    : 'En preparación';
+const clase = obra.modalidad === 'gratis'
+  ? 'badge-gratis'
+  : obra.modalidad === 'venta'
+    ? 'badge-venta'
+    : 'badge-preparacion';
+---
+
+<article class="card obra-card" data-tipo={obra.tipo} data-categoria={obra.categoria} data-modalidad={obra.modalidad}>
+  <img src="/emblemas/emblema-antorcha-paginas.png" alt="Sello de Piróforo" loading="lazy" width="600" height="600" />
+  <div class="obra-body">
+    <div>
+      <span class={`badge ${clase}`}>{etiqueta}</span>
+      {obra.tipo === 'audio' && <span class="badge badge-audio">Audio</span>}
+    </div>
+    <h3><a href={`/obra/${obra.slug}/`}>{obra.titulo}</a></h3>
+    <p class="obra-meta">
+      {obra.autor} · {obra.categoria}{obra.idioma ? ` · ${obra.idioma}` : ''}
+    </p>
+    <p>{obra.descripcion}</p>
+    {obra.licencia && <p class="nota">Licencia: {obra.licencia}</p>}
+    {obra.precio && <p class="nota">{obra.precio}</p>}
+    <div class="obra-foot">
+      <span class="nota">{obra.formatos.join(' · ')}</span>
+      <a class="btn btn-ink btn-small" href={`/obra/${obra.slug}/`}>Ver ficha</a>
+    </div>
+  </div>
+</article>

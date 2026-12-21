@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# SUSTITUIR por el dominio real antes de publicar.
+Sitemap: https://piroforo.com/sitemap-index.xml

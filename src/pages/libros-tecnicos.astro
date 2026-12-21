@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import ObraCard from '../components/ObraCard.astro';
+import { obras, esTecnica } from '../data/catalogo';
+
+const tecnicas = obras.filter(esTecnica);
+const omega = tecnicas.find((o) => o.slug === 'omega-dd');
+---
+
+<Base
+  title="Libros técnicos"
+  description="Sistema Omega de Due Diligence y otros libros técnicos de Piróforo: doctrina, método y herramientas para decidir con evidencia."
+>
+
+  <section class="section tecnico-hero">
+    <div class="container">
+      <span class="badge badge-tecnica">Ω · Libros técnicos</span>
+      <h1 style="margin-top:1rem">El método también se escribe.</h1>
+      <p class="lead">
+        Esta es la línea técnica de Piróforo: libros que explican un sistema, muestran sus límites
+        y dejan al lector una forma de comprobar por sí mismo. No son promociones. Son herramientas.
+      </p>
+      <p>
+        Aquí vive el <strong>Sistema Omega de Due Diligence</strong>, la serie de casos
+        <em>Banderas Rojas</em> y el material de apoyo que se publique con ellos.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#catalogo-tecnico">Ver los libros</a>
+        <a class="btn btn-ghost btn-outline-ink" href="/sobre/">Por qué Piróforo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-oscura" id="catalogo-tecnico">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Catálogo técnico</span>
+          <h2>Obra terminada, publicación pendiente</h2>
+        </div>
+        <p>Cada ficha dice qué existe y qué falta. No hay enlaces de pago activos.</p>
+      </div>
+      <div class="grid">
+        {tecnicas.map((obra) => <ObraCard obra={obra} />)}
+      </div>
+    </div>
+  </section>
+
+  {omega && (
+    <section class="section" id="sistema-omega">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Caso Ω-01</span>
+            <h2>El buque fantasma, en una frase</h2>
+          </div>
+        </div>
+        <div class="tecnico-bloque">
+          <div>
+            <p class="tecnico-cita">«El buque existe antes que el cargamento. Una carta de crédito no compra crudo: compra documentos.»</p>
+            <p>
+              El Sistema Omega de Due Diligence apareció para responder una pregunta incómoda:
+              ¿cómo se detecta un fraude cuando todos los papeles están en orden? La respuesta no
+              está en el contrato, sino en lo que el contrato da por supuesto.
+            </p>
+            <p>
+              La serie <em>Banderas Rojas</em> traduce esa doctrina a casos. El primero es el del
+              buque que no existía: orden de compra, certificado de calidad, manifiesto de carga,
+              carta de crédito impecable y, al final, once días de silencio en el GPS.
+            </p>
+            <p><a class="btn btn-ink" href={`/obra/${omega.slug}/`}>Abrir la ficha del sistema</a></p>
+          </div>
+          <aside class="tecnico-nota">
+            <span class="badge badge-tecnica">Estado honesto</span>
+            <h3>Qué puedes esperar hoy</h3>
+            <ul class="lista-simple">
+              <li>Doctrina y SDK verificados en el proyecto local.</li>
+              <li>Sin ISBN propio ni enlace de pago activo.</li>
+              <li>Los casos se publican cuando Pedro lo autorice.</li>
+            </ul>
+            <p class="nota">El enlace de la librería se activará aquí cuando exista la venta.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section-oscura">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Cómo se conecta</span>
+          <h2>De la evidencia a la explicación</h2>
+        </div>
+      </div>
+      <div class="pasos">
+        <div class="paso"><h3>Doctrina</h3><p>El principio se escribe y se delimita.</p></div>
+        <div class="paso"><h3>Caso</h3><p>El principio se prueba contra un expediente.</p></div>
+        <div class="paso"><h3>Herramienta</h3><p>El caso se convierte en una comprobación repetible.</p></div>
+      </div>
+      <p style="margin-top:2rem"><a class="btn btn-ghost" href="/rutas/">Ver las rutas de lectura</a></p>
+    </div>
+  </section>
+
+</Base>

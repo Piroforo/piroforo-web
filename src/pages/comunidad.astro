@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Comunidad" description="Espacio previsto para comentarios, intercambio de lecturas y aportes de la comunidad Piróforo.">
+
+  <section class="section" style="padding-top:4rem">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Inicio</a> / Comunidad</nav>
+      <span class="eyebrow">Se está construyendo</span>
+      <h1>Comunidad</h1>
+      <p style="max-width:64ch">
+        Piróforo no es solo un catálogo. La idea es que lectores, autores e ilustradores puedan
+        comentar lo que leen, proponer rutas, intercambiar recomendaciones y ayudar a decidir qué se
+        publica después. Todavía no hay herramienta activa; aquí dejamos el mapa.
+      </p>
+
+      <div class="grid grid-tres" style="margin-top:2.5rem">
+        <article class="card">
+          <span class="pilar-num">01</span>
+          <h3>Comentarios de libros</h3>
+          <p>Opiniones breves, sin estrellas obligatorias y sin reseñas pagadas. Se filtrarán por título.</p>
+        </article>
+        <article class="card">
+          <span class="pilar-num">02</span>
+          <h3>Intercambio con lectores</h3>
+          <p>Rutas de lectura compartidas, notas al margen y sugerencias de orden para leer una obra.</p>
+        </article>
+        <article class="card">
+          <span class="pilar-num">03</span>
+          <h3>Aportes y promociones</h3>
+          <p>Espacio para creadores aliados: otros autores, narradores, ilustradores y proyectos con fuego propio.</p>
+        </article>
+      </div>
+
+      <div class="aviso">
+        <strong>Sin registro falso.</strong> No hay formulario de alta ni foro activo todavía. Para
+        proponer una idea, escribe a <a href={`mailto:${site.email}?subject=Propuesta%20para%20la%20comunidad%20Pir%C3%B3foro`}>{site.email}</a>.
+      </div>
+
+      <h2 style="margin-top:3rem">Qué se necesita antes de activarlo</h2>
+      <ul class="lista-simple">
+        <li>Definir moderación y normas de convivencia.</li>
+        <li>Elegir la herramienta: foro, boletín, grupo externo o comentarios alojados.</li>
+        <li>Decidir qué datos se guardan y documentarlo en la página legal.</li>
+        <li>Comprobar que las promociones de terceros tengan autorización.</li>
+      </ul>
+    </div>
+  </section>
+</Base>

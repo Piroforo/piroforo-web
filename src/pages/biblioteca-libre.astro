@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import ObraCard from '../components/ObraCard.astro';
+import { obras, esGratis } from '../data/catalogo';
+
+const libres = obras.filter(esGratis);
+const categorias = [...new Set(libres.map((o) => o.categoria))];
+---
+
+<Base title="Biblioteca libre" description="Textos de distribución pública y dominio público enlazados a Project Gutenberg y Wikisource. Sin registro y sin cobro.">
+
+  <section class="section" style="padding-top:4rem">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Inicio</a> / Biblioteca libre</nav>
+      <span class="eyebrow">Lo que arde sin costo</span>
+      <h1>Biblioteca libre</h1>
+      <p style="max-width:62ch">
+        Obras que cualquiera puede leer y descargar desde su fuente original. Cada ficha indica
+        el texto concreto, el idioma y la licencia declarada. Piróforo no aloja los archivos y no
+        pide registro.
+      </p>
+
+      <div class="aviso">
+        <strong>Antes de publicar una edición propia.</strong> Los textos de Gutenberg están
+        declarados de dominio público en EE. UU. Los de Wikisource están bajo CC BY-SA 4.0 y
+        exigen atribución. Hay traducciones pendientes de verificar; se señalan en cada ficha.
+      </div>
+
+      <div class="filtros" role="group" aria-label="Filtrar por ruta de lectura">
+        <button class="filtro is-activo" type="button" data-filtro="todos">Todos</button>
+        {categorias.map((c) => <button class="filtro" type="button" data-filtro={c}>{c}</button>)}
+      </div>
+
+      <div class="grid" id="catalogo-libre">
+        {libres.map((obra) => <ObraCard obra={obra} />)}
+      </div>
+      <p class="nota" style="margin-top:2rem" id="vacio" hidden>No hay títulos con ese filtro.</p>
+
+      <p style="margin-top:2rem">
+        Estos textos se ordenan en <a href="/rutas/">rutas de lectura</a>.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const botones = document.querySelectorAll('.filtro');
+    const tarjetas = document.querySelectorAll('#catalogo-libre .obra-card');
+    const vacio = document.querySelector('#vacio');
+    botones.forEach((b) => b.addEventListener('click', () => {
+      botones.forEach((x) => x.classList.remove('is-activo'));
+      b.classList.add('is-activo');
+      const f = b.getAttribute('data-filtro');
+      let visibles = 0;
+      tarjetas.forEach((t) => {
+        const mostrar = f === 'todos' || t.getAttribute('data-categoria') === f;
+        t.classList.toggle('oculto', !mostrar);
+        if (mostrar) visibles++;
+      });
+      if (vacio) (vacio as HTMLElement).hidden = visibles > 0;
+    }));
+  </script>
+</Base>

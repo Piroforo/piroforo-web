@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Preguntas frecuentes" description="Entrega, licencias, pagos y enlaces de terceros en Piróforo.">
+
+  <section class="section faq" style="padding-top:4rem">
+    <div class="container" style="max-width:860px">
+      <nav class="breadcrumb"><a href="/">Inicio</a> / Preguntas frecuentes</nav>
+      <span class="eyebrow">Antes de preguntar</span>
+      <h1>Preguntas frecuentes</h1>
+
+      <h2 id="entrega">Entrega y descargas</h2>
+      <details>
+        <summary>¿La biblioteca libre necesita registro?</summary>
+        <p>No. Cada ficha de la biblioteca libre enlaza con el texto en Project Gutenberg o Wikisource. Piróforo no aloja esos archivos y no pide cuenta.</p>
+      </details>
+      <details>
+        <summary>¿En qué formatos están los libros y audios?</summary>
+        <p>Los textos libres están en EPUB y TXT según la fuente. Las ediciones propias se preparan en PDF y EPUB. Por ahora no hay audios: no se ofrecen formatos MP3.</p>
+      </details>
+      <details>
+        <summary>¿Puedo volver a descargar un archivo?</summary>
+        <p>En la biblioteca libre, la fuente mantiene sus propios enlaces. En las ediciones propias, el enlace de descarga se entrega después de confirmar el pedido y pagar en la plataforma.</p>
+      </details>
+
+      <h2 id="pagos">Pagos</h2>
+      <details>
+        <summary>¿Piróforo cobra directamente?</summary>
+        <p>No. Este sitio no procesa pagos ni guarda datos de tarjeta. El pago de las ediciones digitales se hace en la plataforma de pago de Piróforo; Amazon y Etsy gestionan sus propias ventas.</p>
+      </details>
+      <details>
+        <summary>¿Quién fija el precio?</summary>
+        <p>La plataforma donde se paga. Las cifras que aparecen en las fichas propias son referencias de la documentación interna, no precios confirmados.</p>
+      </details>
+      <details>
+        <summary>¿Hay reembolsos?</summary>
+        <p>Las condiciones las define la plataforma en la que se realice la compra. Si un archivo propio está defectuoso, escríbenos y lo revisamos caso por caso.</p>
+      </details>
+
+      <h2 id="licencias">Licencias y uso</h2>
+      <details>
+        <summary>¿Puedo compartir un archivo de la biblioteca libre?</summary>
+        <p>Depende de la licencia de cada obra. La ficha indicará la fuente y las condiciones. Ante duda, comparte el enlace de la ficha en lugar del archivo.</p>
+      </details>
+      <details>
+        <summary>¿Puedo usar las plantillas o ediciones en mi trabajo?</summary>
+        <p>Solo si la licencia de esa ficha lo permite. Los usos comerciales se declaran por separado y no se asumen por defecto.</p>
+      </details>
+
+      <h2 id="afiliados">Enlaces de terceros</h2>
+      <details>
+        <summary>¿Qué son las tiendas aliadas?</summary>
+        <p>Enlaces separados en tres grupos: pago de electrónicos, venta de libros y audios, e impresión bajo demanda y derivados. Pueden generar comisión para Piróforo sin coste para ti.</p>
+      </details>
+      <details>
+        <summary>¿Cómo señaláis esos enlaces?</summary>
+        <p>Con un aviso visible en la página de plataformas y en el pie del sitio. Las plataformas sin tienda concreta aparecen marcadas como «Enlace pendiente».</p>
+      </details>
+
+      <p style="margin-top:2.5rem">¿Queda algo sin responder? <a href={`mailto:${site.email}?subject=Pregunta%20sobre%20Pir%C3%B3foro`}>Escríbenos</a>.</p>
+    </div>
+  </section>
+</Base>

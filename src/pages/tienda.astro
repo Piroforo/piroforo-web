@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import ObraCard from '../components/ObraCard.astro';
+import Carrito from '../components/Carrito.tsx';
+import { obras, esPropio } from '../data/catalogo';
+import { site } from '../data/site';
+
+const propias = obras.filter(esPropio);
+const items = propias.map((obra) => ({
+  slug: obra.slug,
+  titulo: obra.titulo,
+  precio: obra.precio,
+  enlacePago: obra.enlacePago,
+}));
+---
+
+<Base title="Tienda digital" description="Ediciones digitales propias de Piróforo. Pago en plataformas externas y descarga tras la confirmación del pedido.">
+
+  <section class="section" style="padding-top:4rem">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Inicio</a> / Tienda digital</nav>
+      <span class="eyebrow">Ediciones con trabajo propio</span>
+      <h1>Tienda digital</h1>
+      <p style="max-width:62ch">
+        Libros propios con corrección, notas y maquetación. Aquí se eligen; el pago se hace en
+        la plataforma de Piróforo y la descarga se entrega después de confirmar el pedido.
+      </p>
+
+      <div class="aviso">
+        <strong>Sin cobro en este sitio.</strong> No hay pasarela ni datos de pago aquí. Las
+        ediciones de pago aparecen solo cuando está activo su enlace de pago. Las de
+        «En preparación» no se venden ni se descargan.
+      </div>
+
+      <Carrito
+        client:only="react"
+        items={items}
+        whatsappLink={site.whatsappLink}
+        contactoPendiente={site.datosContactoPendientes}
+      />
+
+      <h2 style="margin-top:4rem">Catálogo propio</h2>
+      <p class="nota">Los precios mostrados son referencias internas, no precios confirmados en una plataforma.</p>
+
+      <div class="filtros" role="group" aria-label="Filtrar la tienda">
+        <button class="filtro is-activo" type="button" data-filtro="todos">Todos</button>
+        <button class="filtro" type="button" data-filtro="En preparación">En preparación</button>
+        <button class="filtro" type="button" data-filtro="De pago">De pago</button>
+      </div>
+
+      <div class="grid" id="catalogo-tienda">
+        {propias.map((obra) => <ObraCard obra={obra} />)}
+      </div>
+      <p class="nota" style="margin-top:2rem" id="vacio" hidden>No hay títulos con ese filtro.</p>
+
+      <p style="margin-top:2rem">
+        Los enlaces de Amazon, Etsy y print on demand están en
+        <a href="/tiendas-aliadas/">Plataformas y derivados</a>.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const botones = document.querySelectorAll('.filtro');
+    const tarjetas = document.querySelectorAll('#catalogo-tienda .obra-card');
+    const vacio = document.querySelector('#vacio');
+    botones.forEach((b) => b.addEventListener('click', () => {
+      botones.forEach((x) => x.classList.remove('is-activo'));
+      b.classList.add('is-activo');
+      const f = b.getAttribute('data-filtro');
+      let visibles = 0;
+      tarjetas.forEach((t) => {
+        const estado = t.querySelector('.badge')?.textContent?.trim();
+        const mostrar = f === 'todos' || estado === f;
+        t.classList.toggle('oculto', !mostrar);
+        if (mostrar) visibles++;
+      });
+      if (vacio) (vacio as HTMLElement).hidden = visibles > 0;
+    }));
+  </script>
+</Base>

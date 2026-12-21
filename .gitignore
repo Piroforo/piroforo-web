@@ -1,0 +1,26 @@
+# Dependencias y caché de Astro
+node_modules/
+.astro/
+dist/
+dist-astro/
+
+# Material de trabajo: no forma parte del sitio publicado
+/DEPOSITO_LIBROS_LIBRES/
+/WEB PIROFORO/
+/Emblemas/
+/*.png
+/*.webp
+*.docx
+
+# Sí se publican los emblemas que usa el sitio
+!public/emblemas/*.png
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+*.swp
+
+# Entornos y secretos
+.env
+.env.*
+!.env.example
