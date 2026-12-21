@@ -4,7 +4,7 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
 // SUSTITUIR por el dominio real antes de publicar.
-const SITE = 'https://piroforo.com';
+const SITE = 'https://piroforo.pages.dev';
 
 export default defineConfig({
   site: SITE,
