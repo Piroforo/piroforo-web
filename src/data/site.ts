@@ -5,12 +5,11 @@ export const site = {
   description:
     'Libros de distribución pública, ediciones digitales propias y enlaces a plataformas de pago, venta y print on demand. Sin registro y sin cobro en este sitio.',
   // Sin ubicación pública, según decisión del dueño.
-  // Correo y WhatsApp siguen siendo marcadores: no publicar hasta sustituirlos.
   url: 'https://piroforo.pages.dev',
-  email: 'hola@piroforo.pages.dev',
-  whatsapp: '+58 000 000 0000',
-  whatsappLink: 'https://wa.me/580000000000',
-  datosContactoPendientes: true,
+  email: 'pedro.corcega@gmail.com',
+  whatsapp: '+58 412 609 7138',
+  whatsappLink: 'https://wa.me/584126097138',
+  datosContactoPendientes: false,
   currency: 'USD',
   locale: 'es',
 };
