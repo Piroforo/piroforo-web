@@ -69,8 +69,8 @@ El carrito guarda la selección en `localStorage` (`piroforo-carrito`). El pago 
 plataforma de pago del dueño y el enlace de descarga se entrega tras la confirmación. Los enlaces
 a Amazon, Etsy y print on demand están en `/tiendas-aliadas/`, fuera del carrito.
 
-Hoy no hay enlaces de pago ni número de WhatsApp reales. El carrito lo indica y bloquea la
-confirmación. No se cobra ni se promete descarga en este sitio.
+Hay correo y WhatsApp reales, pero todavía no hay enlaces de pago activos. El carrito prepara el
+pedido por WhatsApp; no se cobra ni se promete descarga en este sitio.
 
 ## Estado del catálogo
 
@@ -84,8 +84,9 @@ confirmados en una plataforma.
 ## Antes de publicar
 
 - [ ] Dominio real en `astro.config.mjs` y `robots.txt`.
-- [ ] Correo y WhatsApp reales en `site.ts` y desactivar `datosContactoPendientes`.
-- [ ] Enlaces de pago reales en las fichas propias y en `tiendas.ts`.
+- [x] Correo (`pedro.corcega@gmail.com`) y WhatsApp (`+58 412 609 7138`) en `site.ts`; `datosContactoPendientes: false`.
+- [ ] Enlaces de pago reales en las fichas propias y en `tiendas.ts` (alta en plataformas prevista para el 22-12-2026).
+- [ ] Completar los bloques `[PENDIENTE]` de `/legal/` antes de publicar.
 - [ ] Revisión de derechos de texto, traducción, portada e ilustración por obra.
 - [ ] Visto bueno de La Odisea y revisión pendiente de Eneas.
 - [ ] Resolver las verificaciones P0 de El cáliz de los reyes.
